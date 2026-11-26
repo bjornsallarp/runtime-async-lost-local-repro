@@ -1,0 +1,323 @@
+; Assembly listing for method Synth.C21:M4(System.String,Synth.Payload,int):Synth.Res:this (Instrumented Tier0)
+; Emitting BLENDED_CODE for arm64 on Apple
+; Instrumented Tier0 code
+; async
+; fp based frame
+; fully interruptible
+; compiling with minopt
+
+G_M000_IG01:                ;; offset=0x0000
+            stp     fp, lr, [sp, #-0xD0]!
+            mov     fp, sp
+            add     x9, fp, #24
+            movi    v16.16b, #0
+            stp     q16, q16, [x9]
+            stp     q16, q16, [x9, #0x20]
+            stp     q16, q16, [x9, #0x40]
+            stp     q16, q16, [x9, #0x60]
+            stp     q16, q16, [x9, #0x80]
+            stp     xzr, xzr, [x9, #0xA0]
+            str     xzr, [x9, #0xB0]
+            str     x0, [fp, #0xA8]
+            str     x1, [fp, #0xA0]
+            str     x2, [fp, #0x98]
+            str     x3, [fp, #0x90]
+            str     w4, [fp, #0x8C]
+ 
+G_M000_IG02:                ;; offset=0x0040
+            ldr     x0, [fp, #0xA0]
+            cbnz    x0, G_M000_IG15
+            add     x2, fp, #176
+            add     x0, fp, #192
+            add     x1, fp, #184
+            movz    x3, #0xECD0
+            movk    x3, #0x475 LSL #16
+            movk    x3, #1 LSL #32
+            ldr     x3, [x3]
+            blr     x3      // code for System.Runtime.CompilerServices.AsyncHelpers:CaptureContexts(byref,byref,byref)
+ 
+G_M000_IG03:                ;; offset=0x0068
+            movz    x0, #0xEF28
+            movk    x0, #0x475 LSL #16
+            movk    x0, #1 LSL #32
+            ldr     x0, [x0]
+            blr     x0      // code for System.Diagnostics.Stopwatch:StartNew():System.Diagnostics.Stopwatch
+            str     x0, [fp, #0x80]
+            ldr     x0, [fp, #0xA8]
+            ldr     x0, [x0, #0x08]
+            str     x0, [fp, #0x78]
+            ldr     x1, [fp, #0x98]
+            movz    x0, #0x51D0
+            movk    x0, #0x92B LSL #16
+            movk    x0, #1 LSL #32
+            movz    x2, #0xED48
+            movk    x2, #0x475 LSL #16
+            movk    x2, #1 LSL #32
+            ldr     x2, [x2]
+            blr     x2      // code for System.String:Concat(System.String,System.String):System.String
+            movz    x1, #0x34B0
+            movk    x1, #0xBF0 LSL #16
+            movk    x1, #1 LSL #32
+            ldr     x1, [x1]
+            blr     x1      // code for StackExchange.Redis.RedisKey:op_Implicit(System.String):StackExchange.Redis.RedisKey
+            str     x0, [fp, #0x68]
+            str     x1, [fp, #0x70]
+            ldr     x0, [fp, #0xB8]
+            str     x0, [fp, #0x30]
+            ldr     x0, [fp, #0xB0]
+            str     x0, [fp, #0x28]
+            ldr     x0, [fp, #0x78]
+            str     x0, [fp, #0x48]
+            ldr     x0, [fp, #0x48]
+            movz    x1, #0x6CA8
+            movk    x1, #0x120E LSL #16
+            movk    x1, #1 LSL #32
+            bl      CORINFO_HELP_CLASSPROFILE32
+            ldr     x0, [fp, #0x48]
+            str     x0, [fp, #0x38]
+            ldr     x0, [fp, #0x38]
+            ldr     x2, [fp, #0x68]
+            ldr     x3, [fp, #0x70]
+            movz    x11, #0x820
+            movk    x11, #0x11FE LSL #16
+            movk    x11, #1 LSL #32
+            mov     x1, xzr
+            mov     w4, wzr
+            ldr     xip0, [x11]
+            blr     xip0      // code for StackExchange.Redis.IDatabaseAsync:StringGetAsync(StackExchange.Redis.RedisKey,int):StackExchange.Redis.RedisValue:this
+            str     x0, [fp, #0x58]
+            str     x1, [fp, #0x60]
+            str     x2, [fp, #0x20]
+            ldr     x0, [fp, #0x20]
+            cbnz    x0, G_M000_IG13
+ 
+G_M000_IG04:                ;; offset=0x013C
+            ldr     x0, [fp, #0x58]
+            ldr     x1, [fp, #0x60]
+            movz    x2, #0xF78
+            movk    x2, #0x345B LSL #16
+            movk    x2, #1 LSL #32
+            ldr     x2, [x2]
+            blr     x2      // code for StackExchange.Redis.RedisValue:op_Implicit(StackExchange.Redis.RedisValue):System.String
+            ldr     x0, [fp, #0x80]
+            movz    x1, #984
+            movk    x1, #0x3A77 LSL #16
+            movk    x1, #1 LSL #32
+            ldr     x1, [x1]
+            ldr     wzr, [x0]
+            blr     x1      // code for System.Diagnostics.Stopwatch:get_ElapsedTicks():long:this
+            tbz     x0, #63, G_M000_IG05
+            movz    x0, #0x6DB0
+            movk    x0, #0x120E LSL #16
+            movk    x0, #1 LSL #32
+            bl      CORINFO_HELP_COUNTPROFILE32
+            movz    x0, #0x6AB8
+            movk    x0, #0x92B LSL #16
+            movk    x0, #1 LSL #32
+            mov     w1, #1
+            movz    x2, #0x45C8
+            movk    x2, #0x92B LSL #16
+            movk    x2, #1 LSL #32
+            movz    x3, #0x2F28
+            movk    x3, #0x3A77 LSL #16
+            movk    x3, #1 LSL #32
+            ldr     x3, [x3]
+            blr     x3      // code for Synth.V:Fail(System.String,int,System.String)
+ 
+G_M000_IG05:                ;; offset=0x01B8
+            ldr     x0, [fp, #0x90]
+            ldr     x0, [x0, #0x08]
+            ldr     w0, [x0, #0x08]
+            cbz     w0, G_M000_IG07
+            ldr     x0, [fp, #0x98]
+            ldr     w0, [x0, #0x08]
+            cbz     w0, G_M000_IG10
+            ldr     x0, [fp, #0xA8]
+            ldr     x0, [x0, #0x10]
+            cbnz    x0, G_M000_IG09
+ 
+G_M000_IG06:                ;; offset=0x01E0
+            movz    x0, #0x6DB4
+            movk    x0, #0x120E LSL #16
+            movk    x0, #1 LSL #32
+            bl      CORINFO_HELP_COUNTPROFILE32
+ 
+G_M000_IG07:                ;; offset=0x01F0
+            movz    x0, #0x6AB8
+            movk    x0, #0x92B LSL #16
+            movk    x0, #1 LSL #32
+            mov     w1, #1
+            movz    x2, #456
+            movk    x2, #0x92A LSL #16
+            movk    x2, #1 LSL #32
+            movz    x3, #0x2F28
+            movk    x3, #0x3A77 LSL #16
+            movk    x3, #1 LSL #32
+            ldr     x3, [x3]
+            blr     x3      // code for Synth.V:Fail(System.String,int,System.String)
+ 
+G_M000_IG08:                ;; offset=0x0220
+            movz    x0, #0x6DB8
+            movk    x0, #0x120E LSL #16
+            movk    x0, #1 LSL #32
+            bl      CORINFO_HELP_COUNTPROFILE32
+            movz    x0, #0x7CB8
+            movk    x0, #0xEEA LSL #16
+            movk    x0, #1 LSL #32
+            bl      CORINFO_HELP_NEWSFAST
+            str     x0, [fp, #0x50]
+            ldr     x0, [fp, #0x50]
+            movz    x1, #0x34F8
+            movk    x1, #0x3A77 LSL #16
+            movk    x1, #1 LSL #32
+            ldr     x1, [x1]
+            blr     x1      // code for Synth.Res:.ctor():this
+            ldr     x0, [fp, #0x50]
+            ldr     w1, [fp, #0x8C]
+            str     w1, [x0, #0x10]
+            ldr     x0, [fp, #0x50]
+            add     x14, x0, #8
+            ldr     x15, [fp, #0x98]
+            bl      CORINFO_HELP_ASSIGN_REF
+            ldr     x0, [fp, #0x50]
+            str     x0, [fp, #0x40]
+            b       G_M000_IG11
+ 
+G_M000_IG09:                ;; offset=0x0284
+            movz    x0, #0x6DBC
+            movk    x0, #0x120E LSL #16
+            movk    x0, #1 LSL #32
+            bl      CORINFO_HELP_COUNTPROFILE32
+            b       G_M000_IG08
+ 
+G_M000_IG10:                ;; offset=0x0298
+            movz    x0, #0x6DC0
+            movk    x0, #0x120E LSL #16
+            movk    x0, #1 LSL #32
+            bl      CORINFO_HELP_COUNTPROFILE32
+            b       G_M000_IG07
+ 
+G_M000_IG11:                ;; offset=0x02AC
+            ldr     w0, [fp, #0xC8]
+            ldr     x1, [fp, #0xC0]
+            ldr     x2, [fp, #0xB8]
+            ldr     x3, [fp, #0xB0]
+            movz    x4, #0xF1E0
+            movk    x4, #0x475 LSL #16
+            movk    x4, #1 LSL #32
+            ldr     x4, [x4]
+            blr     x4      // code for System.Runtime.CompilerServices.AsyncHelpers:RestoreContexts(bool,System.Threading.Thread,System.Threading.ExecutionContext,System.Threading.SynchronizationContext)
+            ldr     x0, [fp, #0x40]
+            mov     x2, xzr
+ 
+G_M000_IG12:                ;; offset=0x02D8
+            ldp     fp, lr, [sp], #0xD0
+            ret     lr
+ 
+G_M000_IG13:                ;; offset=0x02E0
+            ldr     x0, [fp, #0x20]
+            movz    x1, #0xC88
+            movk    x1, #0x1187 LSL #16
+            movk    x1, #1 LSL #32
+            bl      CORINFO_HELP_ALLOC_CONTINUATION
+            str     x0, [fp, #0x18]
+            ldr     x0, [fp, #0x18]
+            adr     x1, [@RWD00]
+            str     x1, [x0, #0x10]
+            ldr     x0, [fp, #0x18]
+            str     wzr, [x0, #0x1C]
+            ldr     x0, [fp, #0x18]
+            mov     w1, #0x1890
+            str     w1, [x0, #0x18]
+            ldr     x0, [fp, #0x18]
+            add     x14, x0, #64
+            ldr     x15, [fp, #0xA8]
+            bl      CORINFO_HELP_ASSIGN_REF
+            ldr     x0, [fp, #0x18]
+            add     x14, x0, #72
+            ldr     x15, [fp, #0x98]
+            bl      CORINFO_HELP_ASSIGN_REF
+            ldr     x0, [fp, #0x18]
+            add     x14, x0, #80
+            ldr     x15, [fp, #0x90]
+            bl      CORINFO_HELP_ASSIGN_REF
+            ldr     x0, [fp, #0x18]
+            add     x14, x0, #88
+            ldr     x15, [fp, #0x80]
+            bl      CORINFO_HELP_ASSIGN_REF
+            ldr     x0, [fp, #0x18]
+            ldr     w1, [fp, #0x8C]
+            str     w1, [x0, #0x60]
+            ldr     x0, [fp, #0x18]
+            add     x0, x0, #40
+            ldr     x1, [fp, #0x18]
+            add     x1, x1, #24
+            ldr     x2, [fp, #0x18]
+            add     x2, x2, #32
+            ldr     w3, [fp, #0xC8]
+            ldr     x4, [fp, #0x30]
+            ldr     x5, [fp, #0x28]
+            movz    x6, #0xF210
+            movk    x6, #0x475 LSL #16
+            movk    x6, #1 LSL #32
+            ldr     x6, [x6]
+            blr     x6      // code for System.Runtime.CompilerServices.AsyncHelpers:FinishSuspensionWithContinuationContext(byref,byref,byref,bool,System.Threading.ExecutionContext,System.Threading.SynchronizationContext)
+            ldr     x0, [fp, #0x18]
+            mov     x2, x0
+            mov     x0, xzr
+ 
+G_M000_IG14:                ;; offset=0x03A8
+            ldp     fp, lr, [sp], #0xD0
+            ret     lr
+ 
+G_M000_IG15:                ;; offset=0x03B0
+            ldr     x0, [fp, #0xA0]
+            ldr     x0, [x0, #0x40]
+            str     x0, [fp, #0xA8]
+            ldr     x0, [fp, #0xA0]
+            ldr     x0, [x0, #0x48]
+            str     x0, [fp, #0x98]
+            ldr     x0, [fp, #0xA0]
+            ldr     x0, [x0, #0x50]
+            str     x0, [fp, #0x90]
+            ldr     x0, [fp, #0xA0]
+            ldr     x0, [x0, #0x58]
+            str     x0, [fp, #0x80]
+            ldr     x0, [fp, #0xA0]
+            ldr     w0, [x0, #0x60]
+            str     w0, [fp, #0x8C]
+            mov     x0, #1
+            str     x0, [fp, #0xC8]
+            ldr     x0, [fp, #0xA0]
+ 
+G_M000_IG16:                ;; offset=0x03F8
+            ldp     x1, x2, [x0, #0x30]
+            stp     x1, x2, [fp, #0x58]
+ 
+G_M000_IG17:                ;; offset=0x0400
+            ldr     x0, [fp, #0xA0]
+            str     xzr, [x0, #0x38]
+            b       G_M000_IG04
+ 
+G_M000_IG18:                ;; offset=0x040C
+            stp     fp, lr, [sp, #-0x30]!
+ 
+G_M000_IG19:                ;; offset=0x0410
+            ldr     w0, [fp, #0xC8]
+            ldr     x1, [fp, #0xC0]
+            ldr     x2, [fp, #0xB8]
+            ldr     x3, [fp, #0xB0]
+            movz    x4, #0xF1E0
+            movk    x4, #0x475 LSL #16
+            movk    x4, #1 LSL #32
+            ldr     x4, [x4]
+            blr     x4      // code for System.Runtime.CompilerServices.AsyncHelpers:RestoreContexts(bool,System.Threading.Thread,System.Threading.ExecutionContext,System.Threading.SynchronizationContext)
+ 
+G_M000_IG20:                ;; offset=0x0434
+            ldp     fp, lr, [sp], #0x30
+            ret     lr
+ 
+RWD00  	dq	(dynamicClass):IL_STUB_AsyncResume(System.Object,byref):System.Object
+	dq	G_M000_IG13
+
+; Total bytes of code 1084

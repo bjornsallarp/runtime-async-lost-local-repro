@@ -1,0 +1,276 @@
+*************** Starting PHASE Transform async
+Found 1 awaits in 1 blocks
+
+*** lvaComputePreciseRefCounts -- explicit counts ***
+
+*** lvaComputePreciseRefCounts -- implicit counts ***
+*************** In Liveness::Run()
+; Initial local variable assignments
+;
+;  V00 this              ref  do-not-enreg[] this class-hnd <Synth.C6>
+;  V01 AsyncCont         ref  do-not-enreg[] "Async continuation arg"
+;  V02 arg1              ref  do-not-enreg[] class-hnd <System.String>
+;  V03 arg2              ref  do-not-enreg[] class-hnd <Synth.Payload>
+;  V04 arg3              int  do-not-enreg[]
+;  V05 loc0              int  do-not-enreg[]
+;  V06 loc1              ref  do-not-enreg[] class-hnd exact <Synth.Res>
+;  V07 OutArgs        struct <0> do-not-enreg[XS] addr-exposed "OutgoingArgSpace" <Empty>
+;  V08 tmp1              ref  do-not-enreg[] class-hnd exact "NewObj constructor temp" <System.Collections.Generic.List`1[System.String]>
+;  V09 tmp2              ref  do-not-enreg[] class-hnd exact "NewObj constructor temp" <Synth.Res>
+;  V10 tmp3              ref  do-not-enreg[] "handle histogram profile tmp"
+;  V11 tmp4             long  do-not-enreg[DA] defined-via-address ld-addr-op "Async Resumed"
+;  V12 tmp5              ref  do-not-enreg[X] addr-exposed ld-addr-op "Async Thread"
+;  V13 tmp6              ref  do-not-enreg[X] addr-exposed ld-addr-op "Async ExecutionContext"
+;  V14 tmp7              ref  do-not-enreg[X] addr-exposed ld-addr-op "Async SynchronizationContext"
+;  V15 tmp8              ref  do-not-enreg[] "Async merged return local"
+;  V16 tmp9              ref  "argument with side effect"
+;  V17 tmp10             ref  "argument with side effect"
+;  V18 tmp11             ref  "argument with side effect"
+In Liveness::Init
+Tracked variable (19 out of 19) table:
+V00 this          [   ref]: refCnt =    1, refCntWtd =   1   
+V01 AsyncCont     [   ref]: refCnt =    1, refCntWtd =   1   
+V02 arg1          [   ref]: refCnt =    1, refCntWtd =   1   
+V03 arg2          [   ref]: refCnt =    1, refCntWtd =   1   
+V04 arg3          [   int]: refCnt =    1, refCntWtd =   1   
+V06 loc1          [   ref]: refCnt =    1, refCntWtd =   1   
+V08 tmp1          [   ref]: refCnt =    1, refCntWtd =   1   
+V09 tmp2          [   ref]: refCnt =    1, refCntWtd =   1   
+V10 tmp3          [   ref]: refCnt =    1, refCntWtd =   1   
+V12 tmp5          [   ref]: refCnt =    1, refCntWtd =   1   
+V13 tmp6          [   ref]: refCnt =    1, refCntWtd =   1   
+V14 tmp7          [   ref]: refCnt =    1, refCntWtd =   1   
+V15 tmp8          [   ref]: refCnt =    1, refCntWtd =   1   
+V16 tmp9          [   ref]: refCnt =    1, refCntWtd =   1   
+V17 tmp10         [   ref]: refCnt =    1, refCntWtd =   1   
+V18 tmp11         [   ref]: refCnt =    1, refCntWtd =   1   
+V05 loc0          [   int]: refCnt =    1, refCntWtd =   1   
+V07 OutArgs       [struct]: refCnt =    1, refCntWtd =   1   
+V11 tmp4          [  long]: refCnt =    1, refCntWtd =   1   
+
+*************** In Liveness::PerBlockLocalVarLiveness()
+BB01 USE(3)={V12 V13 V14}
+     DEF(0)={           }
+
+BB18 USE(7)={V00 V02 V03 V04             V13 V14                 V11}
+     DEF(8)={                V06 V08 V10         V16 V17 V18 V05 V11}
+
+BB02 USE(0)={}
+     DEF(0)={}
+
+BB03 USE(2)={V04 V05}
+     DEF(0)={       }
+
+BB04 USE(0)={}
+     DEF(0)={}
+
+BB05 USE(1)={V03}
+     DEF(0)={   }
+
+BB06 USE(1)={V02}
+     DEF(0)={   }
+
+BB07 USE(1)={V00}
+     DEF(0)={   }
+
+BB14 USE(0)={}
+     DEF(0)={}
+
+BB08 USE(0)={}
+     DEF(0)={}
+
+BB09 USE(2)={V04 V06}
+     DEF(0)={       }
+
+BB10 USE(2)={V02 V06}
+     DEF(0)={       }
+
+BB16 USE(0)={}
+     DEF(0)={}
+
+BB11 USE(0)={}
+     DEF(0)={}
+
+BB12 USE(2)={V02 V04        }
+     DEF(2)={        V09 V15}
+
+BB17 USE(0)={}
+     DEF(0)={}
+
+BB15 USE(0)={}
+     DEF(0)={}
+
+BB13 USE(0)={}
+     DEF(0)={}
+
+BB20 USE(5)={V12 V13 V14 V15 V11}
+     DEF(0)={                   }
+
+BB19 USE(4)={V12 V13 V14 V11}
+     DEF(0)={               }
+
+*************** IngInterBlockLocalVarLiveness()
+
+BB liveness after DoLiveVarAnalysis():
+
+BB01 IN (8)={V00 V02 V03 V04 V12 V13 V14 V11}
+     OUT(8)={V00 V02 V03 V04 V12 V13 V14 V11}
+
+BB18 IN (8)={V00 V02 V03 V04     V12 V13 V14     V11}
+     OUT(10)={V00 V02 V03 V04 V06 V12 V13 V14 V05 V11}
+
+BB02 IN (10)={V00 V02 V03 V04 V06 V12 V13 V14 V05 V11}
+     OUT(10)={V00 V02 V03 V04 V06 V12 V13 V14 V05 V11}
+
+BB03 IN (10)={V00 V02 V03 V04 V06 V12 V13 V14 V05 V11}
+     OUT(9)={V00 V02 V03 V04 V06 V12 V13 V14     V11}
+
+BB04 IN (9)={V00 V02 V03 V04 V06 V12 V13 V14 V11}
+     OUT(9)={V00 V02 V03 V04 V06 V12 V13 V14 V11}
+
+BB05 IN (9)={V00 V02 V03 V04 V06 V12 V13 V14 V11}
+     OUT(8)={V00 V02     V04 V06 V12 V13 V14 V11}
+
+BB06 IN (8)={V00 V02 V04 V06 V12 V13 V14 V11}
+     OUT(8)={V00 V02 V04 V06 V12 V13 V14 V11}
+
+BB07 IN (8)={V00 V02 V04 V06 V12 V13 V14 V11}
+     OUT(7)={    V02 V04 V06 V12 V13 V14 V11}
+
+BB14 IN (7)={V02 V04 V06 V12 V13 V14 V11}
+     OUT(7)={V02 V04 V06 V12 V13 V14 V11}
+
+BB08 IN (7)={V02 V04 V06 V12 V13 V14 V11}
+     OUT(7)={V02 V04 V06 V12 V13 V14 V11}
+
+BB09 IN (7)={V02 V04 V06 V12 V13 V14 V11}
+     OUT(7)={V02 V04 V06 V12 V13 V14 V11}
+
+BB10 IN (7)={V02 V04 V06 V12 V13 V14 V11}
+     OUT(6)={V02 V04     V12 V13 V14 V11}
+
+BB16 IN (6)={V02 V04 V12 V13 V14 V11}
+     OUT(6)={V02 V04 V12 V13 V14 V11}
+
+BB11 IN (6)={V02 V04 V12 V13 V14 V11}
+     OUT(6)={V02 V04 V12 V13 V14 V11}
+
+BB12 IN (6)={V02 V04 V12 V13 V14     V11}
+     OUT(5)={        V12 V13 V14 V15 V11}
+
+BB17 IN (6)={V02 V04 V12 V13 V14 V11}
+     OUT(6)={V02 V04 V12 V13 V14 V11}
+
+BB15 IN (7)={V02 V04 V06 V12 V13 V14 V11}
+     OUT(7)={V02 V04 V06 V12 V13 V14 V11}
+
+BB13 IN (7)={V02 V04 V06 V12 V13 V14 V11}
+     OUT(7)={V02 V04 V06 V12 V13 V14 V11}
+
+BB20 IN (5)={V12 V13 V14 V15 V11}
+     OUT(0)={                   }
+
+BB19 IN (4)={V12 V13 V14 V11}
+     OUT(0)={               }
+
+Default value analysis: per-block mutated vars
+  BB01 mutated: V12 V13 V14
+  BB18 mutated: V06 V08 V10 V16 V17 V18 V05 V11
+  BB12 mutated: V09 V15
+Default value analysis: per-block mutated vars on entry
+  BB01 mutated on entry: V00 V01 V02 V03 V04
+  BB18 mutated on entry: V00 V01 V02 V03 V04 V12 V13 V14
+  BB02 mutated on entry: V00 V01 V02 V03 V04 V06 V08 V10 V12 V13 V14 V16 V17 V18 V05 V11
+  BB03 mutated on entry: V00 V01 V02 V03 V04 V06 V08 V10 V12 V13 V14 V16 V17 V18 V05 V11
+  BB04 mutated on entry: V00 V01 V02 V03 V04 V06 V08 V10 V12 V13 V14 V16 V17 V18 V05 V11
+  BB05 mutated on entry: V00 V01 V02 V03 V04 V06 V08 V10 V12 V13 V14 V16 V17 V18 V05 V11
+  BB06 mutated on entry: V00 V01 V02 V03 V04 V06 V08 V10 V12 V13 V14 V16 V17 V18 V05 V11
+  BB07 mutated on entry: V00 V01 V02 V03 V04 V06 V08 V10 V12 V13 V14 V16 V17 V18 V05 V11
+  BB14 mutated on entry: V00 V01 V02 V03 V04 V06 V08 V10 V12 V13 V14 V16 V17 V18 V05 V11
+  BB08 mutated on entry: V00 V01 V02 V03 V04 V06 V08 V10 V12 V13 V14 V16 V17 V18 V05 V11
+  BB09 mutated on entry: V00 V01 V02 V03 V04 V06 V08 V10 V12 V13 V14 V16 V17 V18 V05 V11
+  BB10 mutated on entry: V00 V01 V02 V03 V04 V06 V08 V10 V12 V13 V14 V16 V17 V18 V05 V11
+  BB16 mutated on entry: V00 V01 V02 V03 V04 V06 V08 V10 V12 V13 V14 V16 V17 V18 V05 V11
+  BB11 mutated on entry: V00 V01 V02 V03 V04 V06 V08 V10 V12 V13 V14 V16 V17 V18 V05 V11
+  BB12 mutated on entry: V00 V01 V02 V03 V04 V06 V08 V10 V12 V13 V14 V16 V17 V18 V05 V11
+  BB17 mutated on entry: V00 V01 V02 V03 V04 V06 V08 V10 V12 V13 V14 V16 V17 V18 V05 V11
+  BB15 mutated on entry: V00 V01 V02 V03 V04 V06 V08 V10 V12 V13 V14 V16 V17 V18 V05 V11
+  BB13 mutated on entry: V00 V01 V02 V03 V04 V06 V08 V10 V12 V13 V14 V16 V17 V18 V05 V11
+  BB20 mutated on entry: V00 V01 V02 V03 V04 V06 V08 V09 V10 V12 V13 V14 V15 V16 V17 V18 V05 V11
+  BB19 mutated on entry: V00 V01 V02 V03 V04 V06 V08 V09 V10 V12 V13 V14 V15 V16 V17 V18 V05 V11
+Preserved value analysis: blocks containing awaits
+  Await blocks: BB18
+Preserved value analysis: blocks reachable after resuming
+  Resume-reachable blocks: BB02, BB03, BB04, BB05, BB06, BB07, BB14, BB08, BB09, BB10, BB16, BB11, BB12, BB17, BB15, BB13, BB20, BB19
+Preserved value analysis: per-block mutated vars after resumption
+  BB18 mutated: V06 V11
+  BB12 mutated: V09 V15
+Preserved value analysis: per-block mutated vars on entry
+  BB01 mutated since resumption on entry: <none>
+  BB18 mutated since resumption on entry: <none>
+  BB02 mutated since resumption on entry: V06 V11
+  BB03 mutated since resumption on entry: V06 V11
+  BB04 mutated since resumption on entry: V06 V11
+  BB05 mutated since resumption on entry: V06 V11
+  BB06 mutated since resumption on entry: V06 V11
+  BB07 mutated since resumption on entry: V06 V11
+  BB14 mutated since resumption on entry: V06 V11
+  BB08 mutated since resumption on entry: V06 V11
+  BB09 mutated since resumption on entry: V06 V11
+  BB10 mutated since resumption on entry: V06 V11
+  BB16 mutated since resumption on entry: V06 V11
+  BB11 mutated since resumption on entry: V06 V11
+  BB12 mutated since resumption on entry: V06 V11
+  BB17 mutated since resumption on entry: V06 V11
+  BB15 mutated since resumption on entry: V06 V11
+  BB13 mutated since resumption on entry: V06 V11
+  BB20 mutated since resumption on entry: V06 V09 V15 V11
+  BB19 mutated since resumption on entry: V06 V09 V15 V11
+							Live vars after [000014]: {V00 V02 V03 V04 V11 V12 V13 V14} +{V05} => {V00 V02 V03 V04 V05 V11 V12 V13 V14}
+							Live vars after [000148]: {V00 V02 V03 V04 V05 V11 V12 V13 V14} +{V17} => {V00 V02 V03 V04 V05 V11 V12 V13 V14 V17}
+							Live vars after [000150]: {V00 V02 V03 V04 V05 V11 V12 V13 V14 V17} +{V18} => {V00 V02 V03 V04 V05 V11 V12 V13 V14 V17 V18}
+							Live vars after [000104]: {V00 V02 V03 V04 V05 V11 V12 V13 V14 V17 V18} +{V10} => {V00 V02 V03 V04 V05 V10 V11 V12 V13 V14 V17 V18}
+							Live vars after [000102]: {V00 V02 V03 V04 V05 V10 V11 V12 V13 V14 V17 V18} -{V10} => {V00 V02 V03 V04 V05 V11 V12 V13 V14 V17 V18}
+							Live vars after [000146]: {V00 V02 V03 V04 V05 V11 V12 V13 V14 V17 V18} +{V16} => {V00 V02 V03 V04 V05 V11 V12 V13 V14 V16 V17 V18}
+							Live vars after [000147]: {V00 V02 V03 V04 V05 V11 V12 V13 V14 V16 V17 V18} -{V16} => {V00 V02 V03 V04 V05 V11 V12 V13 V14 V17 V18}
+							Live vars after [000149]: {V00 V02 V03 V04 V05 V11 V12 V13 V14 V17 V18} -{V17} => {V00 V02 V03 V04 V05 V11 V12 V13 V14 V18}
+							Live vars after [000151]: {V00 V02 V03 V04 V05 V11 V12 V13 V14 V18} -{V18} => {V00 V02 V03 V04 V05 V11 V12 V13 V14}
+Processing call [000021] in BB18
+  0 live LIR edges
+  This suspension point is NOT resume-reachable
+  V11 is fully defined and will not be considered live
+  5 live locals
+    V00 (ref), V02 (ref), V03 (ref), V04 (int), V05 (int)
+  Call has return; continuation will have return value
+  Continuation continues on captured context; continuation will have context
+  Call has async-only save and restore of ExecutionContext; continuation will have ExecutionContext
+							Live vars after [000023]: {V00 V02 V03 V04 V05 V11 V12 V13 V14} +{V06} => {V00 V02 V03 V04 V05 V06 V11 V12 V13 V14}
+  Assigned state 0
+New Basic Block BB21 [0020] created.
+  Creating suspension BB21 for state 0
+
+lvaGrabTemp returning 19 (V19 tmp12) (a long lifetime temp) called for returned continuation.
+New Basic Block BB22 [0021] created.
+BB02 previous predecessor was BB18, now is BB22
+BB03 previous predecessor was BB18, now is BB22
+setting likelihood of BB18 -> BB22 to 1
+  Remainder is BB22
+setting likelihood of BB18 -> BB21 to 0
+setting likelihood of BB18 -> BB22 from 1 to 1
+New Basic Block BB23 [0022] created.
+setting likelihood of BB23 -> BB22 to 1
+  Creating resumption BB23 for state 0
+
+Creating suspensions and resumptions for 1 states
+State 0 suspend @ BB21, resume @ BB23
+  Continuation layout (56 bytes):
+    +000 Execution context
+    +008 Continuation context
+    +024 V00: 8 bytes
+    +032 V02: 8 bytes
+    +040 V03: 8 bytes
+    +048 V04: 4 bytes
+    +052 V05: 4 bytes
+    +016 8 bytes for ref return
+  Getting continuation layout size = 56, numGCRefs = 6
+    [  0.. 48) obj refs

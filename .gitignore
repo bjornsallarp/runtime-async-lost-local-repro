@@ -1,0 +1,7 @@
+bin/
+obj/
+out/
+src/Synth.cs
+*.dwarf
+directed/Gen.cs
+out-fleet.log

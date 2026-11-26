@@ -1,0 +1,159 @@
+*************** Starting PHASE Transform async
+Found 1 awaits in 1 blocks
+
+*** lvaComputePreciseRefCounts -- explicit counts ***
+
+*** lvaComputePreciseRefCounts -- implicit counts ***
+*************** In Liveness::Run()
+; Initial local variable assignments
+;
+;  V00 this              ref  do-not-enreg[] this class-hnd <Synth.C21>
+;  V01 AsyncCont         ref  do-not-enreg[] "Async continuation arg"
+;  V02 arg1              ref  do-not-enreg[] class-hnd <System.String>
+;  V03 arg2              ref  do-not-enreg[] class-hnd <Synth.Payload>
+;  V04 arg3              int  do-not-enreg[]
+;  V05 OutArgs        struct <0> do-not-enreg[XS] addr-exposed "OutgoingArgSpace" <Empty>
+;  V06 tmp1              ref  do-not-enreg[] class-hnd "non-inline candidate call" <System.Diagnostics.Stopwatch>
+;  V07 tmp2              ref  do-not-enreg[] class-hnd exact "non-inline candidate call" <Synth.Db>
+;  V08 tmp3           struct <Synth.Value, 16> do-not-enreg[SARM] multireg-arg multireg-ret multireg-dest "Return value temp for multireg return" <Synth.Value>
+;  V09 tmp4              ref  do-not-enreg[] class-hnd exact "NewObj constructor temp" <Synth.Res>
+;  V10 tmp5             long  do-not-enreg[DA] defined-via-address ld-addr-op "Async Resumed"
+;  V11 tmp6              ref  do-not-enreg[X] addr-exposed ld-addr-op "Async Thread"
+;  V12 tmp7              ref  do-not-enreg[X] addr-exposed ld-addr-op "Async ExecutionContext"
+;  V13 tmp8              ref  do-not-enreg[X] addr-exposed ld-addr-op "Async SynchronizationContext"
+;  V14 tmp9              ref  do-not-enreg[] "Async merged return local"
+;  V15 tmp10             ref  "argument with side effect"
+;  V16 tmp11             ref  "argument with side effect"
+;  V17 tmp12             ref  "argument with side effect"
+In Liveness::Init
+Tracked variable (18 out of 18) table:
+V00 this          [   ref]: refCnt =    1, refCntWtd =   1   
+V01 AsyncCont     [   ref]: refCnt =    1, refCntWtd =   1   
+V02 arg1          [   ref]: refCnt =    1, refCntWtd =   1   
+V03 arg2          [   ref]: refCnt =    1, refCntWtd =   1   
+V04 arg3          [   int]: refCnt =    1, refCntWtd =   1   
+V06 tmp1          [   ref]: refCnt =    1, refCntWtd =   1   
+V07 tmp2          [   ref]: refCnt =    1, refCntWtd =   1   
+V09 tmp4          [   ref]: refCnt =    1, refCntWtd =   1   
+V11 tmp6          [   ref]: refCnt =    1, refCntWtd =   1   
+V12 tmp7          [   ref]: refCnt =    1, refCntWtd =   1   
+V13 tmp8          [   ref]: refCnt =    1, refCntWtd =   1   
+V14 tmp9          [   ref]: refCnt =    1, refCntWtd =   1   
+V15 tmp10         [   ref]: refCnt =    1, refCntWtd =   1   
+V16 tmp11         [   ref]: refCnt =    1, refCntWtd =   1   
+V17 tmp12         [   ref]: refCnt =    1, refCntWtd =   1   
+V05 OutArgs       [struct]: refCnt =    1, refCntWtd =   1   
+V08 tmp3          [struct]: refCnt =    1, refCntWtd =   1   
+V10 tmp5          [  long]: refCnt =    1, refCntWtd =   1   
+
+*************** In Liveness::PerBlockLocalVarLiveness()
+BB01 USE(3)={V11 V12 V13}
+     DEF(0)={           }
+
+BB08 USE(5)={V00 V02         V12 V13                 V10}
+     DEF(7)={        V06 V07         V15 V16 V17 V08 V10}
+
+BB02 USE(0)={}
+     DEF(0)={}
+
+BB03 USE(1)={V03}
+     DEF(0)={   }
+
+BB04 USE(1)={V02}
+     DEF(0)={   }
+
+BB05 USE(1)={V00}
+     DEF(0)={   }
+
+BB06 USE(0)={}
+     DEF(0)={}
+
+BB07 USE(2)={V02 V04        }
+     DEF(2)={        V09 V14}
+
+BB10 USE(5)={V11 V12 V13 V14 V10}
+     DEF(0)={                   }
+
+BB09 USE(4)={V11 V12 V13 V10}
+     DEF(0)={               }
+
+*************** IngInterBlockLocalVarLiveness()
+
+BB liveness after DoLiveVarAnalysis():
+
+BB01 IN (8)={V00 V02 V03 V04 V11 V12 V13 V10}
+     OUT(8)={V00 V02 V03 V04 V11 V12 V13 V10}
+
+BB08 IN (8)={V00 V02 V03 V04 V11 V12 V13 V10}
+     OUT(8)={V00 V02 V03 V04 V11 V12 V13 V10}
+
+BB02 IN (8)={V00 V02 V03 V04 V11 V12 V13 V10}
+     OUT(8)={V00 V02 V03 V04 V11 V12 V13 V10}
+
+BB03 IN (8)={V00 V02 V03 V04 V11 V12 V13 V10}
+     OUT(7)={V00 V02     V04 V11 V12 V13 V10}
+
+BB04 IN (7)={V00 V02 V04 V11 V12 V13 V10}
+     OUT(7)={V00 V02 V04 V11 V12 V13 V10}
+
+BB05 IN (7)={V00 V02 V04 V11 V12 V13 V10}
+     OUT(6)={    V02 V04 V11 V12 V13 V10}
+
+BB06 IN (6)={V02 V04 V11 V12 V13 V10}
+     OUT(6)={V02 V04 V11 V12 V13 V10}
+
+BB07 IN (6)={V02 V04 V11 V12 V13     V10}
+     OUT(5)={        V11 V12 V13 V14 V10}
+
+BB10 IN (5)={V11 V12 V13 V14 V10}
+     OUT(0)={                   }
+
+BB09 IN (4)={V11 V12 V13 V10}
+     OUT(0)={               }
+
+							Live vars after [000009]: {V00 V02 V03 V04 V10 V11 V12 V13} +{V07} => {V00 V02 V03 V04 V07 V10 V11 V12 V13}
+							Live vars after [000090]: {V00 V02 V03 V04 V07 V10 V11 V12 V13} +{V16} => {V00 V02 V03 V04 V07 V10 V11 V12 V13 V16}
+							Live vars after [000092]: {V00 V02 V03 V04 V07 V10 V11 V12 V13 V16} +{V17} => {V00 V02 V03 V04 V07 V10 V11 V12 V13 V16 V17}
+							Live vars after [000088]: {V00 V02 V03 V04 V07 V10 V11 V12 V13 V16 V17} +{V15} => {V00 V02 V03 V04 V07 V10 V11 V12 V13 V15 V16 V17}
+							Live vars after [000089]: {V00 V02 V03 V04 V07 V10 V11 V12 V13 V15 V16 V17} -{V15} => {V00 V02 V03 V04 V07 V10 V11 V12 V13 V16 V17}
+							Live vars after [000091]: {V00 V02 V03 V04 V07 V10 V11 V12 V13 V16 V17} -{V16} => {V00 V02 V03 V04 V07 V10 V11 V12 V13 V17}
+							Live vars after [000093]: {V00 V02 V03 V04 V07 V10 V11 V12 V13 V17} -{V17} => {V00 V02 V03 V04 V07 V10 V11 V12 V13}
+							Live vars after [000010]: {V00 V02 V03 V04 V07 V10 V11 V12 V13} -{V07} => {V00 V02 V03 V04 V10 V11 V12 V13}
+Processing call [000011] in BB08
+  0 live LIR edges
+  This suspension point is NOT resume-reachable
+  V10 is fully defined and will not be considered live
+  4 live locals
+    V00 (ref), V02 (ref), V03 (ref), V04 (int)
+  Call has return; continuation will have return value
+  Continuation continues on captured context; continuation will have context
+  Call has async-only save and restore of ExecutionContext; continuation will have ExecutionContext
+							Live vars after [000013]: {V00 V02 V03 V04 V10 V11 V12 V13} +{V08} => {V00 V02 V03 V04 V08 V10 V11 V12 V13}
+  Assigned state 0
+New Basic Block BB11 [0010] created.
+  Creating suspension BB11 for state 0
+
+lvaGrabTemp returning 18 (V18 tmp13) (a long lifetime temp) called for returned continuation.
+New Basic Block BB12 [0011] created.
+BB02 previous predecessor was BB08, now is BB12
+BB03 previous predecessor was BB08, now is BB12
+setting likelihood of BB08 -> BB12 to 1
+  Remainder is BB12
+setting likelihood of BB08 -> BB11 to 0
+setting likelihood of BB08 -> BB12 from 1 to 1
+New Basic Block BB13 [0012] created.
+setting likelihood of BB13 -> BB12 to 1
+  Creating resumption BB13 for state 0
+
+							Live vars after [000096]: {V00 V02 V03 V04 V08 V10 V11 V12 V13} -{V08} => {V00 V02 V03 V04 V10 V11 V12 V13}
+Creating suspensions and resumptions for 1 states
+State 0 suspend @ BB11, resume @ BB13
+  Continuation layout (64 bytes):
+    +000 Execution context
+    +008 Continuation context
+    +032 V00: 8 bytes
+    +040 V02: 8 bytes
+    +048 V03: 8 bytes
+    +056 V04: 4 bytes
+    +016 16 bytes for Synth.Value return
+  Getting continuation layout size = 64, numGCRefs = 6

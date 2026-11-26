@@ -1,0 +1,76 @@
+diff --git a/src/coreclr/jit/alloc.h b/src/coreclr/jit/alloc.h
+index 86eaae11..2c5f9900 100644
+--- a/src/coreclr/jit/alloc.h
++++ b/src/coreclr/jit/alloc.h
+@@ -62,6 +62,28 @@ struct JitMemKindTraits
+     static void fillWithUninitializedPattern(void* block, size_t size)
+     {
+ #if defined(DEBUG)
++        // Repro aid: JitFillMode=1 leaves the memory as the host handed it out (what release builds do),
++        // JitFillMode=2 fills it with pseudo-random bytes so reads of uninitialized memory misbehave.
++        int fillMode = JitConfig.JitFillMode();
++        if (fillMode == 1)
++        {
++            return;
++        }
++        if (fillMode == 2)
++        {
++            static uint64_t s_state = 0x9E3779B97F4A7C15ull;
++            uint64_t        x       = s_state ^ (uint64_t)(size_t)block;
++            unsigned char*  p       = (unsigned char*)block;
++            for (size_t i = 0; i < size; i++)
++            {
++                x ^= x << 13;
++                x ^= x >> 7;
++                x ^= x << 17;
++                p[i] = (unsigned char)(x >> 24);
++            }
++            s_state = x;
++            return;
++        }
+         memset(block, UninitializedWord<char>(nullptr), size);
+ #else
+         (void)block;
+diff --git a/src/coreclr/jit/asyncanalysis.cpp b/src/coreclr/jit/asyncanalysis.cpp
+index b0e03599..87c7ee0f 100644
+--- a/src/coreclr/jit/asyncanalysis.cpp
++++ b/src/coreclr/jit/asyncanalysis.cpp
+@@ -675,6 +675,25 @@ void PreservedValueAnalysis::DumpMutatedVarsIn()
+ //
+ void AsyncAnalysis::StartBlock(BasicBlock* block)
+ {
++#ifdef DEBUG
++    // Repro aid. Mode 1 simulates compCurLifeTree (never initialized before this phase) happening to
++    // equal the first local node of the block, as stale arena memory can make it. Mode 2 is the fix.
++    if (JitConfig.JitAsyncLifeTreeMode() == 1)
++    {
++        for (GenTree* node : LIR::AsRange(block))
++        {
++            if (node->OperIsNonPhiLocal())
++            {
++                m_compiler->compCurLifeTree = node;
++                break;
++            }
++        }
++    }
++    else if (JitConfig.JitAsyncLifeTreeMode() == 2)
++    {
++        m_compiler->compCurLifeTree = nullptr;
++    }
++#endif
+     VarSetOps::Assign(m_compiler, m_compiler->compCurLife, block->bbLiveIn);
+     VarSetOps::Assign(m_compiler, m_mutatedValues, m_defaultValueAnalysis.GetMutatedVarsIn(block));
+     VarSetOps::Assign(m_compiler, m_mutatedSinceResumption, m_preservedValueAnalysis.GetMutatedVarsIn(block));
+diff --git a/src/coreclr/jit/jitconfigvalues.h b/src/coreclr/jit/jitconfigvalues.h
+index 1e95c26b..1d17de18 100644
+--- a/src/coreclr/jit/jitconfigvalues.h
++++ b/src/coreclr/jit/jitconfigvalues.h
+@@ -77,6 +77,8 @@ RELEASE_CONFIG_INTEGER(JitCloneLoopsMinPerCallRatio, "JitCloneLoopsMinPerCallRat
+                                                                                         // disables the gate.
+ CONFIG_INTEGER(JitDebugLogLoopCloning, "JitDebugLogLoopCloning", 0) // In debug builds log places where loop cloning
+                                                                     // optimizations are performed on the fast path.
++CONFIG_INTEGER(JitAsyncLifeTreeMode, "JitAsyncLifeTreeMode", 0) // Repro aid: 1 = force stale compCurLifeTree, 2 = reset it
++CONFIG_INTEGER(JitFillMode, "JitFillMode", 0) // Repro aid, see alloc.h
+ CONFIG_INTEGER(JitDefaultFill, "JitDefaultFill", 0xdd) // In debug builds, initialize the memory allocated by the nra
+                                                        // with this byte.
+ 
